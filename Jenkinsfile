@@ -4,8 +4,38 @@ pipeline {
         DOCKERHUB_USER = 'sarraah'
     }
     stages {
-        stage('Récupération du projet') {
+        stage('GIT') {
             steps { checkout scm }
+        }
+        stage('Tests') {
+            steps {
+                dir('backend') {
+                    sh 'mvn test'
+                }
+            }
+        }
+        stage('SonarQube') {
+            steps {
+                dir('backend') {
+                    withSonarQubeEnv('SonarQube') {
+                        sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.login=$SONAR_AUTH_TOKEN'
+                    }
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+        stage('Package') {
+            steps {
+                dir('backend') {
+                    sh 'mvn package -DskipTests'
+                }
+            }
         }
         stage('Build image backend') {
             steps {
@@ -33,7 +63,7 @@ pipeline {
         }
     }
     post {
-        success { echo 'Images construites et poussées sur Docker Hub' }
+        success { echo 'Analyse SonarQube OK, images construites et poussées sur Docker Hub' }
         failure { echo 'Échec : voir la Console Output' }
     }
 }

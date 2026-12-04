@@ -34,6 +34,8 @@
         <java.version>17</java.version>
          <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
     <sonar.projectKey>springboot-devops</sonar.projectKey>    
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.projectKey>springboot-devops</sonar.projectKey>
     </properties>
         
     <dependencies>
