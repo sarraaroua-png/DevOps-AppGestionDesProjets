@@ -38,9 +38,4 @@ public class EntrepriseServiceImpl implements IEntrepriseService {
     public List<Entreprise> getAllEntreprises() {
         return entrepriseRepository.findAll();
     }
-
-    public int bugVolontaire() {
-        String s = null;
-        return s.length();
-    }
 }
