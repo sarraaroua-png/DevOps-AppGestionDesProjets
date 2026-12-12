@@ -29,7 +29,9 @@ services:
       mysql:
         condition: service_healthy
     networks:
-      - app-net
+      app-net:
+        aliases:
+          - spring-service
 
   frontend:
     build: ./frontend
